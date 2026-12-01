@@ -49,6 +49,10 @@ pd.set_option('display.float_format', '{:.0f}'.format)
 
 
 df = pd.read_excel('TR_12m.xlsx')
+df['WYNIK'] = pd.to_numeric(
+    df['WYNIK'].astype(str).str.replace(' ', '', regex=False).str.replace(',', '.', regex=False),
+    errors='coerce',
+)
 grupy = pd.read_csv('GRUPYTR.csv', sep = ";", decimal = ",")
 grupy['W'] = grupy['W'].fillna(9).astype('int')
 populacja = pd.read_csv('POPULACJA_TR.csv')
